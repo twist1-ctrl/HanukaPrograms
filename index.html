@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 תוכניות לשמונת ימי החנוכה - טוויסט</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --twist-red: #c7403a;
+            --twist-teal: #65a595;
+            --bg-color: #ffffff;
+            --text-dark: #333333;
+            --overlay-color: rgba(0, 0, 0, 0.85);
+        }
+
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at top right, rgba(101, 165, 149, 0.08), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(199, 64, 58, 0.08), transparent 40%);
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* עיצוב הלוגו */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-placeholder {
+            max-width: 400px; 
+            height: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--twist-red);
+            margin-bottom: 5px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.6rem;
+            color: var(--twist-teal);
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .intro-text {
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .instruction-note {
+            background: #fff4f4;
+            color: var(--twist-red);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid #ffe0e0;
+        }
+
+        /* כפתור הרשמה עליון */
+        .subscribe-btn {
+            display: inline-block;
+            background-color: var(--twist-red);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(199, 64, 58, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .subscribe-btn:hover {
+            background-color: white;
+            color: var(--twist-red);
+            border-color: var(--twist-red);
+            transform: translateY(-2px);
+        }
+
+        /* גריד הכרטיסיות */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-top: 5px solid transparent;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card::after {
+            content: 'לחץ לפירוט מלא >>';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+        
+        .card.red-theme { border-top-color: var(--twist-red); }
+        .card.teal-theme { border-top-color: var(--twist-teal); }
+        .card.red-theme:hover::after { color: var(--twist-red); }
+        .card.teal-theme:hover::after { color: var(--twist-teal); }
+
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        
+        .red-theme .icon-box { color: var(--twist-red); }
+        .teal-theme .icon-box { color: var(--twist-teal); }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            margin-top: 0;
+        }
+
+        .teaser {
+            font-style: italic;
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #555;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 8px;
+            border-right: 3px solid #ccc;
+        }
+        
+        .red-theme .teaser { border-right-color: var(--twist-red); background-color: rgba(199, 64, 58, 0.05); }
+        .teal-theme .teaser { border-right-color: var(--twist-teal); background-color: rgba(101, 165, 149, 0.05); }
+
+        .instructions {
+            font-size: 0.95rem;
+            margin-top: auto;
+            margin-bottom: 20px;
+        }
+
+        /* --- Footer Styles --- */
+        .cta-footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, var(--twist-teal) 0%, #3d7568 100%);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 15px 40px rgba(101, 165, 149, 0.3);
+        }
+
+        .cta-footer h3 {
+            margin: 0 0 15px 0;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+        
+        .cta-footer p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* כפתור הגרלה תחתון */
+        .raffle-btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--twist-teal);
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.3rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+
+        .raffle-btn:hover {
+            background-color: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- MODAL (POPUP) STYLES --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--overlay-color);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .close-btn:hover { color: var(--twist-red); }
+
+        .modal-header-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .modal-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        .modal-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-right: 4px solid #ddd;
+        }
+
+        .modal-section.highlight {
+            background: rgba(101, 165, 149, 0.1);
+            border-right-color: var(--twist-teal);
+        }
+        
+        .modal-section.action {
+            background: rgba(199, 64, 58, 0.1);
+            border-right-color: var(--twist-red);
+        }
+
+        .modal-h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .modal-list li {
+            position: relative;
+            padding-right: 25px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .modal-list li::before {
+            content: '•';
+            color: var(--twist-red);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+            font-size: 1.2rem;
+        }
+
+        .pro-tip {
+            background: #333;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            .modal-content { width: 95%; padding: 25px; }
+            .modal-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="logo-container">
+        <img src="logo.jpg" alt="לוגו טוויסט" class="logo-placeholder">
+    </div>
+
+    <header>
+        <h1>הנס לא קרה רק בפך השמן</h1>
+        <div class="subtitle">8 תוכניות קרב לשמונת ימי החנוכה</div>
+        <p class="intro-text">
+            הערב הבית הופך לזירה. אין הנחות, אין ויתורים. רק צחוק, אסטרטגיה וזיכרונות שנשארים הרבה אחרי שהנרות כבים.
+        </p>
+        <div class="instruction-note">
+            <i class="fa-solid fa-hand-pointer"></i> לחצו על כל קוביה כדי לחשוף את ההוראות המלאות והרעיונות
+        </div>
+        <br>
+        <a href="https://your-landing-page.com" class="subscribe-btn">
+            לקבלת תכנים נוספים לחצו כאן להצטרפות לניוזלטר
+        </a>
+    </header>
+
+    <div class="grid">
+
+        <div class="card red-theme" onclick="openModal('agent')">
+            <div class="icon-box"><i class="fa-solid fa-user-secret"></i></div>
+            <h2>הסוכן הכפול</h2>
+            <div class="teaser">"במשך השעה הקרובה, אף אחד הוא לא מי שחשבתם. לכל אחד יש משימה, וכולם חשודים."</div>
+            <div class="instructions">לחצו לרשימת משימות מוכנות >></div>
+        </div>
+
+        <div class="card teal-theme" onclick="openModal('lab')">
+            <div class="icon-box"><i class="fa-solid fa-flask"></i></div>
+            <h2>המעבדה הלבנה</h2>
+            <div class="teaser">"הכל נראה אותו דבר. טעות אחת, ובמקום סוכר – תטעמו אבקת כביסה."</div>
+            <div class="instructions">לחצו לרשימת אבקות ורעיונות >></div>
+        </div>
+
+        <div class="card red-theme" onclick="openModal('money')">
+            <div class="icon-box"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <h2>העוקץ של ה-100</h2>
+            <div class="teaser">"תשכחו ממשחק הזיכרון של הילדים. כאן הכסף מדבר. אבל לשטר הגדול... אין בן זוג."</div>
+            <div class="instructions">לחצו להוראות המשחק המלאות >></div>
+        </div>
+
+        <div class="card teal-theme" onclick="openModal('truth')">
+            <div class="icon-box"><i class="fa-solid fa-masks-theater"></i></div>
+            <h2>מכונת האמת</h2>
+            <div class="teaser">"המשחק שיוציא שלדים מהארון וסיפורים שלא ייאמנו. 2 אמת ואחת שקר."</div>
+            <div class="instructions">לחצו לדוגמאות להשראה >></div>
+        </div>
+
+        <div class="card red-theme" onclick="openModal('object')">
+            <div class="icon-box"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <h2>חפץ חשוד</h2>
+            <div class="teaser">"30 חפצים זולים שיהפכו למפתח אל הלב. החפץ שתבחרו יאלץ אתכם לפתוח את הזיכרון."</div>
+            <div class="instructions">לחצו לרשימת שאלות עומק >></div>
+        </div>
+
+        <div class="card teal-theme" onclick="openModal('ladders')">
+            <div class="icon-box"><i class="fa-solid fa-stairs"></i></div>
+            <h2>סולמות והחיים</h2>
+            <div class="teaser">"המסלול אף פעם לא ישר. רגע אחד אתם למעלה, ורגע אחרי – משימה מורידה אתכם למטה."</div>
+            <div class="instructions">לחצו לרעיונות למשימות בלוח >></div>
+        </div>
+
+        <div class="card red-theme" onclick="openModal('chaos')">
+            <div class="icon-box"><i class="fa-solid fa-shuffle"></i></div>
+            <h2>תוצאה ללא סיבה</h2>
+            <div class="teaser">"מה קורה כשהסיבה והתוצאה מתערבבות? התרחישים הכי מצחיקים שתשמעו."</div>
+            <div class="instructions">לחצו לדוגמאות קורעות מצחוק >></div>
+        </div>
+
+        <div class="card teal-theme" onclick="openModal('promise')">
+            <div class="icon-box"><i class="fa-solid fa-handshake-simple"></i></div>
+            <h2>הבטחה עיוורת</h2>
+            <div class="teaser">"אתם עומדים להיות מאוד נדיבים... אבל אין לכם מושג למי. שוקולד לבן אחד והרבה הבטחות."</div>
+            <div class="instructions">לחצו להסבר המלא >></div>
+        </div>
+
+    </div>
+
+    <div class="cta-footer">
+        <h3><i class="fa-solid fa-camera-retro"></i> נהניתם? הצלחתם לא לריב?</h3>
+        <p style="font-size: 1.2rem; line-height: 1.6;">
+            שלחו לנו תמונה של המנצח (או של המפסיד שוטף כלים)<br>
+            <strong>ואולי תהיו אחת מ-5 המשפחות שיזכו בשובר BuyMe מפנק! <i class="fa-solid fa-gift"></i></strong>
+        </p>
+        
+        <a href="LINK_TO_FORM" class="raffle-btn" target="_blank">
+            לחצו כאן למילוי הטופס וכניסה להגרלה! <i class="fa-solid fa-arrow-left"></i>
+        </a>
+    </div>
+
+</div>
+
+<div id="gameModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div id="modalBody">
+            </div>
+    </div>
+</div>
+
+<script>
+    const gamesData = {
+        'agent': {
+            title: "הסוכן הכפול",
+            subtitle: "לראות ולא להיראות, לבצע ולא להיתפס",
+            icon: "fa-user-secret",
+            color: "#c7403a",
+            content: `
+                <div class="modal-section">
+                    <h3 class="modal-h3"><i class="fa-solid fa-clipboard-list"></i> איך זה עובד?</h3>
+                    <p>בתחילת המפגש מחלקים לכל משתתף פתק מקופל עם משימה. המטרה היא לבצע את המשימה במהלך הערב <strong>מבלי שאף אחד יבין שזו משימה!</strong>. אם ראיתם מישהו עושה משהו חשוד - שתקו. שומרים את הניחושים לסוף.</p>
+                </div>
+                <div class="modal-section action">
+                    <h3 class="modal-h3"><i class="fa-solid fa-lightbulb"></i> בנק משימות להעתקה:</h3>
+                    <ul class="modal-list">
+                        <li>לשתוק למשך 3 דקות רצופות בדיוק (מותר להנהן).</li>
+                        <li>למחוא כפיים בפתאומיות באמצע משפט של מישהו אחר.</li>
+                        <li>לגשת לארון ספרים, להוציא ספר אקראי ולהקריא ממנו שורה אחת בקול.</li>
+                        <li>ללחוץ למישהו את היד למשך 20 שניות מבלי לעזוב.</li>
+                        <li>לקום באמצע האוכל, לעשות סיבוב סביב הכיסא ולשבת חזרה.</li>
+                        <li>להחמיא למישהו על משהו מוזר ("הגרביים שלך ממש הולמים את הוילון").</li>
+                        <li>לשיר את המילים "מעוז צור ישועתי" בתוך משפט רגיל.</li>
+                        <li>לפנות צלחת של מישהו אחר לפני שהוא סיים לאכול.</li>
+                    </ul>
+                </div>
+                <div class="pro-tip">
+                    <strong>טיפ של אלופים:</strong> המנצח הוא לא רק מי שביצע, אלא מי שזיהה הכי הרבה "סוכנים" אחרים בסוף הערב!
+                </div>
+            `
+        },
+        'lab': {
+            title: "המעבדה הלבנה",
+            subtitle: "אתגר החושים הגדול",
+            icon: "fa-flask",
+            color: "#65a595",
+            content: `
+                <div class="modal-section">
+                    <h3 class="modal-h3"><i class="fa-solid fa-eye-dropper"></i> הכנות למשחק:</h3>
+                    <p>מכינים צלוחיות קטנות (או כוסות חד פעמיות) עם אבקות לבנות. מסמנים כל צלוחית במספר בלבד. המשתתפים מקבלים דף ועט וצריכים לנחש מה יש בכל מספר.</p>
+                </div>
+                <div class="modal-section highlight">
+                    <h3 class="modal-h3"><i class="fa-solid fa-list-check"></i> רשימת אבקות מומלצות:</h3>
+                    <ul class="modal-list">
+                        <li><strong>מלח גס vs מלח שולחן</strong> (קל לזהות במראה, קשה בטעם בחושך).</li>
+                        <li><strong>סוכר vs מלח לימון</strong> (הפתעה חמוצה!).</li>
+                        <li><strong>קמח תפוח אדמה vs קורנפלור</strong> (המגע ביד שונה - הקורנפלור חורק).</li>
+                        <li><strong>אבקת סוכר vs סודה לשתייה</strong>.</li>
+                        <li><strong>פודינג וניל</strong> (הריח מסגיר מיד).</li>
+                        <li><strong>אבקת כביסה</strong> (זהירות! רק להריח, אסור לטעום!).</li>
+                        <li><strong>טלק</strong> (רק למגע/ריח).</li>
+                    </ul>
+                </div>
+                <div class="pro-tip">
+                    <strong>שימו לב:</strong> באבקות לא אכילות (כביסה/טלק) חובה להזהיר מראש שהזיהוי הוא ע"י ריח ומראה בלבד!
+                </div>
+            `
+        },
+        'money': {
+            title: "העוקץ של ה-100",
+            subtitle: "משחק זיכרון למבוגרים שרוצים להרוויח",
+            icon: "fa-money-bill-wave",
+            color: "#c7403a",
+            content: `
+                <div class="modal-section">
+                    <h3 class="modal-h3"><i class="fa-solid fa-puzzle-piece"></i> איך בונים את הלוח?</h3>
+                    <p>לוקחים כוסות חד פעמיות אטומות והופכים אותן על השולחן. מתחת לכל זוג כוסות שמים פרס זהה (לדוגמה: 2 מטבעות שוקולד, 2 שקלים, 2 סוכריות). <strong>אבל...</strong> שמים שטר אחד של 100 ש"ח (או 50) מתחת לכוס אחת בלבד.</p>
+                </div>
+                <div class="modal-section action">
+                    <h3 class="modal-h3"><i class="fa-solid fa-gavel"></i> החוקים:</h3>
+                    <ul class="modal-list">
+                        <li>כל משתתף בתורו מרים 2 כוסות.</li>
+                        <li>מצא זוג? הפרס שלו והוא מקבל תור נוסף.</li>
+                        <li>לא מצא? מחזיר את הכוסות למקום.</li>
+                        <li><strong>המלכודת:</strong> מי שמרים את הכוס עם השטר של ה-100... נתקע! אין לו זוג. הוא חייב להחזיר את הכוס, והתור עובר. כולם יודעים איפה ה-100 נמצא, אבל אסור להרים אותו כי זה מבזבז תור.</li>
+                        <li>ה-100 נשאר לסוף המשחק - כבונוס למנצח שצבר הכי הרבה זוגות, או בהגרלה בין כולם.</li>
+                    </ul>
+                </div>
+            `
+        },
+        'truth': {
+            title: "מכונת האמת",
+            subtitle: "לגלות סודות על המשפחה",
+            icon: "fa-masks-theater",
+            color: "#65a595",
+            content: `
+                <div class="modal-section">
+                    <h3 class="modal-h3"><i class="fa-solid fa-comment-dots"></i> המהלך:</h3>
+                    <p>כל משתתף אומר 3 משפטים על עצמו. שניים חייבים להיות אמת מוחלטת, ואחד שקר מוחלט. שאר המשתתפים מצביעים - מהו השקר?</p>
+                </div>
+                <div class="modal-section highlight">
+                    <h3 class="modal-h3"><i class="fa-solid fa-star"></i> דוגמאות להשראה:</h3>
+                    <ul class="modal-list">
+                        <li>"פעם נתקעתי במעלית עם חבר כנסת" (אמת/שקר?)</li>
+                        <li>"מעולם לא שברתי עצם בגוף" (אמת/שקר?)</li>
+                        <li>"בגיל 5 הלכתי לאיבוד בקניון ומצאו אותי בחנות צעצועים ישן" (אמת/שקר?)</li>
+                        <li>"אני יודע להזיז את האוזניים בלי לגעת בהן" (אמת/שקר?)</li>
+                        <li>"פעם זכיתי בהגרלה ב-500 שקל" (אמת/שקר?)</li>
+                    </ul>
+                </div>
+                <div class="pro-tip">
+                    <strong>הטריק:</strong> לספר את השקר עם הכי הרבה פרטים קטנים ומשכנעים, ולספר את האמת בצורה מהוססת...
+                </div>
+            `
+        },
+        'object': {
+            title: "חפץ חשוד",
+            subtitle: "פסיכולוגיה בשקל תשעים",
+            icon: "fa-magnifying-glass",
+            color: "#c7403a",
+            content: `
+                <div class="modal-section">
+                    <h3 class="modal-h3"><i class="fa-solid fa-box-open"></i> ההכנה:</h3>
+                    <p>קונים בחנות "הכל בשקל" 30 פריטים אקראיים לחלוטין: פלסטרים, פנס, מדבקות, מסרק, גומיות, כף עץ, סוללות, פותחן, משרוקית וכו'. שמים הכל בערימה במרכז.</p>
+                </div>
+                <div class="modal-section action">
+                    <h3 class="modal-h3"><i class="fa-solid fa-circle-question"></i> השאלות:</h3>
+                    <p>כל משתתף בוחר חפץ ש"מדבר אליו" ועונה על אחת מהשאלות הבאות:</p>
+                    <ul class="modal-list">
+                        <li><strong>זיכרון:</strong> "איזה אירוע מהילדות החפץ הזה מזכיר לך?"</li>
+                        <li><strong>משל לחיים:</strong> "איזה טיפ לחיים אפשר ללמוד מהחפץ הזה?" (למשל: סוללות - צריך לדעת מתי להיטען מחדש).</li>
+                        <li><strong>בקשה:</strong> "מה היית רוצה לבקש מהמשפחה בהשראת החפץ הזה?" (למשל: פלסטר - שנהיה רגישים יותר לכאב של השני).</li>
+                        <li><strong>מחמאה:</strong> תן את החפץ למישהו אחר ותסביר למה הוא מתאים לו (בקטע טוב!).</li>
+                    </ul>
+                </div>
+            `
+        },
+        'ladders': {
+            title: "סולמות והחיים",
+            subtitle: "משחק הלוח מתעורר לחיים",
+            icon: "fa-stairs",
+            color: "#65a595",
+            content: `
+                <div class="modal-section">
+                    <h3 class="modal-h3"><i class="fa-solid fa-chess-board"></i> השדרוג:</h3>
+                    <p>לוקחים משחק סולמות וחבלים רגיל. לפני שמתחילים, מסמנים מראש משבצות מסוימות במדבקה או טוש. מי שנוחת על משבצת מסומנת - חייב לבצע משימה כדי להישאר בה (אחרת הוא חוזר אחורה!).</p>
+                </div>
+                <div class="modal-section highlight">
+                    <h3 class="modal-h3"><i class="fa-solid fa-bolt"></i> רעיונות למשימות במשבצות:</h3>
+                    <ul class="modal-list">
+                        <li>לספר בדיחה תוך 10 שניות. אם לא צחקו - חוזר אחורה.</li>
+                        <li>לומר ווארט קצר (דבר תורה) על חנוכה.</li>
+                        <li>לתת מחמאה כנה ליושב מימינך.</li>
+                        <li>לשיר את הפזמון של "יוונים נקבצו עלי".</li>
+                        <li>לעשות פרצוף מצחיק בלי לצחוק בעצמך.</li>
+                        <li>להגיד 5 פעמים מהר: "שרה שרה שיר שמח".</li>
+                        <li>למצוא בחדר חפץ בצבע הלוח תוך 5 שניות.</li>
+                    </ul>
+                </div>
+            `
+        },
+        'chaos': {
+            title: "תוצאה ללא סיבה",
+            subtitle: "משחק 'אילו ואז' הקורע",
+            icon: "fa-shuffle",
+            color: "#c7403a",
+            content: `
+                <div class="modal-section">
+                    <h3 class="modal-h3"><i class="fa-solid fa-pen"></i> הוראות:</h3>
+                    <p>מחלקים את המשתתפים ל-2 קבוצות (או נותנים לכל אחד 2 פתקים).<br>
+                    <strong>קבוצה א' כותבת:</strong> משפטים שמתחילים במילה "אילו..." (תיאור מצב).<br>
+                    <strong>קבוצה ב' כותבת:</strong> משפטים שמתחילים במילה "אז..." (תוצאה).<br>
+                    מערבבים את כל הפתקים בשתי ערימות נפרדות, ושולפים זוגות באקראי.</p>
+                </div>
+                <div class="modal-section action">
+                    <h3 class="modal-h3"><i class="fa-solid fa-quote-left"></i> שילובים שיכולים לצאת (דוגמאות):</h3>
+                    <ul class="modal-list">
+                        <li>"אילו... היו מבטלים את החופש הגדול" -> "אז... הסופגניה הייתה מתפוצצת."</li>
+                        <li>"אילו... ראש הממשלה היה מגיע לביקור" -> "אז... היינו צריכים לשטוף כלים כל היום."</li>
+                        <li>"אילו... לסבתא היו גלגלים" -> "אז... המשיח היה מגיע."</li>
+                        <li>"אילו... היינו זוכים בלוטו" -> "אז... היינו אוכלים רק חסה."</li>
+                    </ul>
+                </div>
+            `
+        },
+        'promise': {
+            title: "הבטחה עיוורת",
+            subtitle: "שוקולד לבן אחד והמון סיכונים",
+            icon: "fa-handshake-simple",
+            color: "#65a595",
+            content: `
+                <div class="modal-section">
+                    <h3 class="modal-h3"><i class="fa-solid fa-gift"></i> ההכנה:</h3>
+                    <p>לוקחים קוביות שוקולד כמספר המשתתפים. אחת מהן חייבת להיות <strong>שוקולד לבן</strong> (או צבע שונה). עוטפים את כל הקוביות בנייר כסף כך שאי אפשר לדעת מה יש בפנים. מניחים במרכז.</p>
+                </div>
+                <div class="modal-section highlight">
+                    <h3 class="modal-h3"><i class="fa-solid fa-comments"></i> שלב ההבטחות:</h3>
+                    <p>לפני שבוחרים ופותחים, כל אחד בתורו צריך לתת "הבטחה" שקשורה למי שיקבל את השוקולד הלבן:</p>
+                    <ul class="modal-list">
+                        <li>"מי שיקבל את הלבן - אני שוטף במקומו כלים במוצא"ש."</li>
+                        <li>"מי שיקבל את הלבן - מקבל ממני 20 שקלים."</li>
+                        <li>"מי שיושב מימין ללבן - חייב להכין לכולם קפה עכשיו."</li>
+                        <li>"מי שיקבל את הלבן - בוחר את המשחק הבא."</li>
+                        <li>"מי שיקבל את הלבן - זוכה בברכה מיוחדת מסבא/אבא."</li>
+                    </ul>
+                    <p>רק אחרי שכולם הבטיחו - פותחים את העטיפות בבת אחת ומגלים מי הזוכה הגדול (ומה הוא הרוויח!).</p>
+                </div>
+            `
+        }
+    };
+
+    function openModal(gameKey) {
+        const game = gamesData[gameKey];
+        const modal = document.getElementById('gameModal');
+        const modalBody = document.getElementById('modalBody');
+        
+        let headerHtml = `
+            <div class="modal-header-icon" style="color: ${game.color}">
+                <i class="fa-solid ${game.icon}"></i>
+            </div>
+            <div class="modal-title">${game.title}</div>
+            <div class="modal-subtitle">${game.subtitle}</div>
+            <hr style="border: 0; height: 1px; background: #eee; margin-bottom: 20px;">
+        `;
+
+        modalBody.innerHTML = headerHtml + game.content;
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeModal(event) {
+        if (event && event.target !== document.getElementById('gameModal')) return;
+        const modal = document.getElementById('gameModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; 
+    }
+</script>
+
+</body>
+</html>
